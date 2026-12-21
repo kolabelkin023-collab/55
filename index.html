@@ -1,3 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#121212">
+<title>Пульт LED</title>
+<style>
+  body{font-family:sans-serif;background:#121212;color:#fff;margin:0;padding:12px 12px 90px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .card{background:#1e1e1e;padding:13px;border-radius:14px;width:100%;max-width:390px;box-sizing:border-box}
+  button{background:#2b2b2b;color:#fff;border:1px solid #3f3f3f;padding:10px 8px;border-radius:9px;font-size:12px;cursor:pointer}
+  button:active{transform:scale(0.97)}
+  .row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:220px;overflow-y:auto}
+  .tabs8{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+  .tab.act,.tbtn.act,.mbtn.act,.ebtn.act{background:#2563eb;border-color:#60a5fa;font-weight:bold}
+  .sw.act{outline:3px solid #fff;outline-offset:-3px}
+  .b-conn{background:#2563eb;border-color:#3b82f6;font-weight:bold;font-size:14px}
+  .b-disc{background:#4b5563;font-weight:bold;font-size:14px}
+  .b-on{background:#16a34a;font-weight:bold;font-size:15px}
+  .b-off{background:#dc2626;font-weight:bold;font-size:15px}
+  .b-mus{background:#0f766e;border-color:#14b8a6;font-weight:bold}
+  .b-soft{background:#4f46e5;border-color:#6366f1;width:100%;font-weight:bold;font-size:13px;margin-top:8px}
+  .b-soft.run{background:#d97706;border-color:#f59e0b}
+  .sw{height:40px;border-radius:9px;border:2px solid #333}
+  input[type="range"]{width:100%;margin-top:6px}
+  .st{font-size:12px;color:#aaa;text-align:center;margin-top:6px;font-family:monospace}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="row2">
+    <button id="cBtn" class="b-conn">🔵 Подключить</button>
+    <button class="b-disc" onclick="disc()">🔴 Откл.</button>
+  </div>
+  <div id="st" class="st">Не подключено</div>
+</div>
+<div class="card">
+  <div class="grid2">
+    <button class="b-on" onclick="pwr(1)">Включить</button>
+    <button class="b-off" onclick="pwr(0)">Выключить</button>
+  </div>
+  <div class="grid2" style="margin-top:6px">
+    <button onclick="tx([0xbc,7,1,0,0x55],true)">➡ Поток: Прямо</button>
+    <button onclick="tx([0xbc,7,1,1,0x55],true)">⬅ Поток: Обратно</button>
+  </div>
+</div>
+<div class="card">
+  <div>Выбор цвета:</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
+    <button class="sw" style="background:#ff0000" onclick="setH('#ff0000')"></button>
+    <button class="sw" style="background:#00ff00" onclick="setH('#00ff00')"></button>
+    <button class="sw" style="background:#0000ff" onclick="setH('#0000ff')"></button>
+    <button class="sw" style="background:#ffffff" onclick="setH('#ffffff')"></button>
+    <button class="sw" style="background:#ff6600" onclick="setH('#ff6600')"></button>
+    <button class="sw" style="background:#ff00aa" onclick="setH('#ff00aa')"></button>
+    <button class="sw" style="background:#00ffff" onclick="setH('#00ffff')"></button>
+    <button class="sw" style="background:#ffe066" onclick="setH('#ffe066')"></button>
+  </div>
+</div>
+<div class="card">
+  <div>Яркость: <span id="bv">100</span>%</div>
+  <input type="range" min="1" max="100" value="100" oninput="br(this.value)">
+  <div style="margin-top:10px">Скорость эффектов: <span id="sv">50</span>%</div>
+  <input type="range" min="8" max="100" value="50" oninput="sp(this.value)">
+</div>
 <div class="card">
   <div>🎤 Светомузыка (микрофон флешки):</div>
   <div class="grid2">
